@@ -27,7 +27,11 @@ async function main() {
 
   const app = createApp({ repo: new Repo(pool), auth, trustProxy });
   const port = Number(process.env.PORT) || 4000;
-  const server = app.listen(port, () => console.log(`URLTree running on http://localhost:${port}  (admin: /admin)`));
+  // HOST is optional: without it Node listens on every interface (IPv4 and IPv6).
+  const host = process.env.HOST || undefined;
+  const server = app.listen(port, host, () =>
+    console.log(`URLTree running on http://${host && host !== '0.0.0.0' ? host : 'localhost'}:${port}  (admin: /admin)`)
+  );
 
   const shutdown = () => {
     server.close(() => pool.end().then(() => process.exit(0)));

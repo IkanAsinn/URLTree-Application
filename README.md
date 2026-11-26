@@ -68,31 +68,33 @@ Database tables are created automatically on startup (`migrations/*.sql`, tracke
 in a `schema_migrations` table). Running `create-admin` again with an existing
 email resets that account's password.
 
-### With Docker
-
-`docker-compose.yml` runs the app together with PostgreSQL:
-
-```bash
-ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='choose-a-strong-one' docker compose up -d
-```
-
-`ADMIN_EMAIL` / `ADMIN_PASSWORD` only create the first admin, and only when no
-admin exists yet. The app listens on port **4000**; set `APP_PORT` to publish it
-on a different host port (e.g. `APP_PORT=8081 docker compose up -d`).
-
 ### Deploying on Dokploy
 
 1. Create a PostgreSQL database in Dokploy and copy its internal connection URL.
 2. Create an **Application** from this repository with the **Dockerfile** build type.
-3. Under **Environment**, set `DATABASE_URL`, plus `ADMIN_EMAIL` and `ADMIN_PASSWORD`
-   for the first login. Set `NODE_ENV=production` once the domain uses HTTPS.
-   Also set `TRUST_PROXY=1`, because Dokploy's Traefik proxy sits in front of the app.
-4. Under **Domains**, add your domain with container port **4000**.
+3. Under **Environment**, set:
+   - `DATABASE_URL`: the internal connection URL from step 1.
+   - `TRUST_PROXY=1`, because Dokploy's Traefik proxy sits in front of the app.
+   - `ADMIN_EMAIL` and `ADMIN_PASSWORD`, for the first login. They only create
+     the first admin, and only when no admin exists yet.
+4. Under **Domains**, add your domain with container port **4000**, with HTTPS enabled.
+
+The image sets `NODE_ENV=production`, so the login cookie is only sent over HTTPS.
+If you test over plain `http://`, set `NODE_ENV=development` or signing in will
+not stick.
 
 You don't need to publish a host port on Dokploy. Traefik routes traffic to the
 container, so the app's port never conflicts with Dokploy's own UI on port 3000.
-If you use the Docker Compose build type instead, remove the `ports:` section from
-`docker-compose.yml`.
+
+To build and run the image somewhere else:
+
+```bash
+docker build -t urltree .
+```
+
+```bash
+docker run -p 4000:4000 -e DATABASE_URL=postgres://user:password@host:5432/urltree -e NODE_ENV=development urltree
+```
 
 ## Configuration
 
@@ -100,6 +102,7 @@ If you use the Docker Compose build type instead, remove the `ports:` section fr
 |---|---|---|
 | `DATABASE_URL` | — (required) | PostgreSQL connection string. Add `?sslmode=require` for hosted databases. |
 | `PORT` | `4000` | Port the app listens on inside the container or host. |
+| `HOST` | all interfaces | Address to bind to (the Docker image sets `0.0.0.0`). |
 | `NODE_ENV` | — | Set to `production` when served over HTTPS (marks the session cookie `Secure`). |
 | `TRUST_PROXY` | — | Set (e.g. `1`) behind a reverse proxy so rate limiting sees real client IPs. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | — | Bootstrap the first admin on startup. |
