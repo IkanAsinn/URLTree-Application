@@ -1,26 +1,31 @@
 {
-  "name": "urltree-application",
+  "name": "urltree",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Self-hosted link-in-bio page with a customizable design and admin panel (Node.js + PostgreSQL)",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test test/*.test.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/IkanAsinn/URLTree-Application.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/IkanAsinn/URLTree-Application/issues"
   },
   "homepage": "https://github.com/IkanAsinn/URLTree-Application#readme",
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.2",
     "express": "^4.22.3",
     "multer": "^2.5.0",
+    "pg": "^8.23.1",
     "simple-icons": "^16.38.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18.17"
   }
 }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>URLTree Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 7v18M9 12l7-5 7 5M10 18h12M12 23h8' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+
+<!-- Sign in -->
+<div id="login-view" class="login-view" hidden>
+  <form id="login-form" class="login-card" novalidate>
+    <div class="brand brand-lg"><span class="brand-mark" aria-hidden="true"></span>URLTree</div>
+    <h1>Sign in to your admin panel</h1>
+    <div id="setup-hint" class="callout" hidden>
+      <strong>No admin account yet.</strong> On the server, run:
+      <code>npm run create-admin -- you@example.com</code>
+    </div>
+    <label class="field">
+      <span>Email</span>
+      <input name="email" type="email" autocomplete="username" required>
+    </label>
+    <label class="field">
+      <span>Password</span>
+      <input name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <p id="login-error" class="form-error" role="alert"></p>
+    <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+  </form>
+</div>
+
+<!-- App -->
+<div id="app-view" class="app" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>URLTree</div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="links" aria-selected="true">Links</button>
+      <button role="tab" data-tab="appearance">Appearance</button>
+      <button role="tab" data-tab="socials">Socials</button>
+      <button role="tab" data-tab="analytics">Analytics</button>
+      <button role="tab" data-tab="settings">Settings</button>
+    </nav>
+    <div class="topbar-end">
+      <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+      <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">View page <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <main id="panel" class="panel" role="tabpanel"></main>
+
+    <aside class="preview-pane" aria-label="Live preview">
+      <div class="preview-head">
+        <span>Live preview</span>
+        <button class="btn btn-ghost btn-sm preview-close" type="button" data-action="close-preview">Close</button>
+      </div>
+      <div class="phone">
+        <div class="phone-screen" id="preview-host"></div>
+      </div>
+    </aside>
+  </div>
+
+  <button class="preview-fab btn btn-primary" type="button" data-action="open-preview">Preview</button>
+</div>
+
+<input id="file-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" hidden>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -78,7 +78,7 @@ function safeLinkUrl(v) {
 /** Images are either files we stored ourselves or plain https URLs. */
 function safeImage(v) {
   if (typeof v !== 'string' || !v) return null;
-  if (/^\/uploads\/[a-f0-9]{32}\.(png|jpe?g|gif|webp|avif)$/.test(v)) return v;
+  if (/^\/img\/[a-f0-9]{32}\.(png|jpg|gif|webp|avif)$/.test(v)) return v;
   try {
     const u = new URL(v);
     if (u.protocol === 'https:' && !/["'()\\\s<>]/.test(u.href) && u.href.length <= LIMITS.url) return u.href;
