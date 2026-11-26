@@ -20,8 +20,13 @@ async function main() {
     console.warn('No admin account yet. Create one with:  npm run create-admin -- you@example.com');
   }
 
-  const app = createApp({ repo: new Repo(pool), auth, trustProxy: process.env.TRUST_PROXY });
-  const port = Number(process.env.PORT) || 3000;
+  // Env vars are strings: "1" must become the hop count 1 (Express would read
+  // the string "1" as an IP address), and "true" must become true.
+  const tp = process.env.TRUST_PROXY;
+  const trustProxy = !tp ? undefined : /^\d+$/.test(tp) ? Number(tp) : tp === 'true' ? true : tp;
+
+  const app = createApp({ repo: new Repo(pool), auth, trustProxy });
+  const port = Number(process.env.PORT) || 4000;
   const server = app.listen(port, () => console.log(`URLTree running on http://localhost:${port}  (admin: /admin)`));
 
   const shutdown = () => {

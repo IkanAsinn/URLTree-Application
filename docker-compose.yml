@@ -22,14 +22,16 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgres://urltree:urltree@db:5432/urltree
-      PORT: 3000
+      PORT: 4000
       # Uncomment once you serve the site over HTTPS (keeps the cookie Secure):
       # NODE_ENV: production
       NODE_ENV: development
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    # Host port is configurable (APP_PORT). On Dokploy you can drop this
+    # "ports" section entirely and route a domain to container port 4000.
     ports:
-      - "3000:3000"
+      - "${APP_PORT:-4000}:4000"
     restart: unless-stopped
 
 volumes:

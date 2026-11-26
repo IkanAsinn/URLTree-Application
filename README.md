@@ -62,7 +62,7 @@ Start the server:
 npm start
 ```
 
-Open <http://localhost:3000/admin> to edit, and <http://localhost:3000/> to see the page.
+Open <http://localhost:4000/admin> to edit, and <http://localhost:4000/> to see the page.
 
 Database tables are created automatically on startup (`migrations/*.sql`, tracked
 in a `schema_migrations` table). Running `create-admin` again with an existing
@@ -77,14 +77,29 @@ ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='choose-a-strong-one' docker compose 
 ```
 
 `ADMIN_EMAIL` / `ADMIN_PASSWORD` only create the first admin, and only when no
-admin exists yet.
+admin exists yet. The app listens on port **4000**; set `APP_PORT` to publish it
+on a different host port (e.g. `APP_PORT=8081 docker compose up -d`).
+
+### Deploying on Dokploy
+
+1. Create a PostgreSQL database in Dokploy and copy its internal connection URL.
+2. Create an **Application** from this repository with the **Dockerfile** build type.
+3. Under **Environment**, set `DATABASE_URL`, plus `ADMIN_EMAIL` and `ADMIN_PASSWORD`
+   for the first login. Set `NODE_ENV=production` once the domain uses HTTPS.
+   Also set `TRUST_PROXY=1`, because Dokploy's Traefik proxy sits in front of the app.
+4. Under **Domains**, add your domain with container port **4000**.
+
+You don't need to publish a host port on Dokploy. Traefik routes traffic to the
+container, so the app's port never conflicts with Dokploy's own UI on port 3000.
+If you use the Docker Compose build type instead, remove the `ports:` section from
+`docker-compose.yml`.
 
 ## Configuration
 
 | Variable | Default | Purpose |
 |---|---|---|
 | `DATABASE_URL` | — (required) | PostgreSQL connection string. Add `?sslmode=require` for hosted databases. |
-| `PORT` | `3000` | HTTP port. |
+| `PORT` | `4000` | Port the app listens on inside the container or host. |
 | `NODE_ENV` | — | Set to `production` when served over HTTPS (marks the session cookie `Secure`). |
 | `TRUST_PROXY` | — | Set (e.g. `1`) behind a reverse proxy so rate limiting sees real client IPs. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | — | Bootstrap the first admin on startup. |
