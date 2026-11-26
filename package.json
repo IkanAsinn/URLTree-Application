@@ -1,0 +1,26 @@
+{
+  "name": "urltree-application",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IkanAsinn/URLTree-Application.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/IkanAsinn/URLTree-Application/issues"
+  },
+  "homepage": "https://github.com/IkanAsinn/URLTree-Application#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "express": "^4.22.3",
+    "multer": "^2.5.0",
+    "simple-icons": "^16.38.1"
+  }
+}
